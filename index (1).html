@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="S.T.A.L.K.E.R. ZONE — фанатское сообщество сталкеров: новости, моды, обсуждения и трансляции.">
+  <meta name="robots" content="index,follow">
+  <title>S.T.A.L.K.E.R. ZONE — Сообщество сталкеров</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg: #0b100d;
+      --panel: #141b15;
+      --panel2: #19221a;
+      --text: #e5e7dc;
+      --muted: #9aa293;
+      --green: #a4b56a;
+      --gold: #c6a86a;
+      --line: #303b2e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: .045;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+
+    .topbar {
+      min-height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b100df2;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Oswald, sans-serif;
+      font-size: 20px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .brand b { color: var(--green); font-weight: 500; }
+    .brand-mark { font-size: 27px; color: var(--gold); }
+    nav { display: flex; gap: 34px; }
+    nav a {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #b8c0b1;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover, nav a[aria-current="page"] { color: var(--green); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 650px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #080d0bf5 0%, #0b100dc9 48%, #0b100d55 100%),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, var(--bg), transparent 22%, transparent 80%, #0b100d66);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+    .eyebrow span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-right: 9px;
+      box-shadow: 0 0 12px var(--gold);
+    }
+    h1, h2, h3 { font-family: Oswald, sans-serif; text-transform: uppercase; }
+    h1 {
+      font-size: clamp(58px, 9vw, 112px);
+      line-height: .92;
+      letter-spacing: 1px;
+      margin: 25px 0;
+    }
+    h1 em, h2 em, blockquote em { font-style: normal; color: var(--green); }
+    .hero-copy {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #c0c6b9;
+      max-width: 510px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+    .button {
+      display: inline-block;
+      padding: 15px 21px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .primary { background: var(--green); color: #10160e; }
+    .primary:hover { background: #c0d184; transform: translateY(-2px); }
+    .ghost { border: 1px solid #849078; color: #e0e4d8; }
+    .ghost:hover { border-color: var(--green); color: var(--green); }
+    .coordinates {
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      color: #899184;
+      margin-top: 65px;
+    }
+    .coordinates span { color: var(--gold); margin-left: 15px; }
+    .hero-stamp {
+      position: absolute;
+      right: 10%;
+      bottom: 16%;
+      z-index: 1;
+      border: 1px solid #c6a86a66;
+      color: #c6a86a99;
+      padding: 15px 20px;
+      font: 600 27px/1 Oswald;
+      transform: rotate(-9deg);
+      text-align: center;
+    }
+    .hero-stamp small { font: 10px 'Roboto Condensed'; letter-spacing: 2px; }
+
+    .ticker {
+      background: var(--green);
+      color: #11170e;
+      padding: 13px 5%;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .ticker span { padding: 0 15px; }
+
+    .section { padding: 95px 10%; max-width: 1500px; margin: auto; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 38px;
+    }
+    .section-heading h2 { font-size: clamp(34px, 5vw, 52px); margin: 8px 0 0; }
+    .section-index { font-size: 10px; letter-spacing: 2px; color: #707b6d; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .info-card {
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
+      border: 1px solid var(--line);
+      padding: 30px;
+      min-height: 260px;
+      transition: .25s;
+    }
+    .info-card:hover { transform: translateY(-5px); border-color: #718052; }
+    .card-icon { font-size: 27px; color: var(--gold); }
+    .card-tag { font-size: 10px; letter-spacing: 2px; color: var(--green); margin-top: 25px; }
+    .info-card h3 { font-size: 24px; margin: 8px 0; }
+    .info-card p:not(.card-tag) { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .info-card > a {
+      display: inline-block;
+      margin-top: 15px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+    }
+
+    .quote-band {
+      padding: 75px 10%;
+      background: #151d16;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .quote-symbol { font: 90px Georgia; color: var(--gold); height: 55px; }
+    blockquote {
+      font: clamp(25px, 4vw, 39px) Oswald;
+      margin: 20px 0;
+      text-transform: uppercase;
+    }
+    .quote-band p { font-size: 10px; letter-spacing: 3px; color: #899184; }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-top: -18px;
+      margin-bottom: 30px;
+    }
+    .community-links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .community-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .community-card:hover { border-color: var(--green); transform: translateY(-2px); }
+    .community-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #263326;
+      color: var(--green);
+      font-size: 23px;
+      flex: 0 0 48px;
+    }
+    .community-card span:nth-child(2) { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .community-card small { font-size: 9px; letter-spacing: 2px; color: var(--green); }
+    .community-card strong { font: 22px Oswald; text-transform: uppercase; }
+    .community-card i { font-size: 12px; color: var(--muted); font-style: normal; }
+    .community-card > b { color: var(--gold); }
+    .hint { font-size: 11px; color: #758071; line-height: 1.5; }
+
+    .transmission { padding-top: 40px; }
+    .transmission-box {
+      padding: 55px 25px;
+      text-align: center;
+      background: linear-gradient(120deg, #172018, #101610);
+      border: 1px solid var(--line);
+    }
+    .signal { font-size: 10px; letter-spacing: 2px; color: var(--gold); }
+    .transmission-box h3 { font-size: 35px; margin: 18px 0 8px; }
+    .transmission-box p {
+      max-width: 510px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer p { font-size: 9px; letter-spacing: 1px; color: #778071; }
+    footer > span { font-size: 10px; color: #778071; }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 72px; }
+      .topbar { min-height: 65px; padding: 0 5%; }
+      .brand { font-size: 17px; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #101710;
+        border-bottom: 1px solid var(--line);
+        padding: 20px 6%;
+        flex-direction: column;
+        gap: 20px;
+      }
+      nav.open { display: flex; }
+      .hero { min-height: 620px; padding: 65px 7%; background-position: 58% center; }
+      .hero-stamp { right: 7%; bottom: 8%; font-size: 19px; }
+      .hero-copy { font-size: 16px; }
+      .coordinates { margin-top: 45px; font-size: 8px; }
+      .section { padding: 65px 7%; }
+      .cards, .community-links { grid-template-columns: 1fr; }
+      .info-card { min-height: 0; }
+      .section-heading { align-items: start; }
+      .section-index { padding-top: 8px; font-size: 8px; }
+      .quote-band { padding: 60px 7%; }
+      footer { padding: 28px 7%; flex-direction: column; align-items: flex-start; }
+      footer p { line-height: 1.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="S.T.A.L.K.E.R. ZONE — на главную">
+      <span class="brand-mark" aria-hidden="true">☢</span>
+      <span>S.T.A.L.K.E.R.<b> ZONE</b></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">☰</button>
+
+    <nav id="nav" aria-label="Главная навигация">
+      <a href="#home">Главная</a>
+      <a href="#news">Новости</a>
+      <a href="#community">Сообщество</a>
+      <a href="#streams">Трансляции</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> СООБЩЕСТВО ИССЛЕДОВАТЕЛЕЙ ЗОНЫ</p>
+        <h1>ЗОНА НЕ<br><em>ОТПУСКАЕТ.</em></h1>
+        <p class="hero-copy">Новости, модификации, обсуждения и встречи сталкеров. Здесь каждый найдёт свою дорогу.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#community">ВСТУПИТЬ В СООБЩЕСТВО</a>
+          <a class="button ghost" href="#news">ИССЛЕДОВАТЬ ЗОНУ</a>
+        </div>
+        <div class="coordinates">ЧЕРНОБЫЛЬСКАЯ ЗОНА ОТЧУЖДЕНИЯ <span>51°23′N 30°06′E</span></div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">NO<br>FUTURE<br><small>ONLY THE ZONE</small></div>
+    </section>
+
+    <section class="ticker" aria-label="Сообщение">
+      <span>☢</span> ВНИМАНИЕ, СТАЛКЕРЫ: ПРОВЕРЯЙТЕ СНАРЯЖЕНИЕ, СЛЕДИТЕ ЗА НОВОСТЯМИ И НЕ ЗАБЫВАЙТЕ ПРО КПК <span>☢</span>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading">
+        <div><p class="eyebrow">ПЕРЕДАЧИ ИЗ ЗОНЫ</p><h2>Последние <em>сводки</em></h2></div>
+        <span class="section-index">01 / NEWS</span>
+      </div>
+      <div class="cards">
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">◉</div>
+          <p class="card-tag">НОВОСТИ</p>
+          <h3>Новости Зоны</h3>
+          <p>Следи за новостями S.T.A.L.K.E.R., обновлениями игр и свежими событиями сообщества.</p>
+          <a href="#community">ЧИТАТЬ СВОДКИ ↗</a>
+        </article>
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">⌁</div>
+          <p class="card-tag">МОДИФИКАЦИИ</p>
+          <h3>Новые маршруты</h3>
+          <p>Обсуждаем моды, сборки, дополнения и впечатления от путешествий по Зоне.</p>
+          <a href="#community">ОБСУДИТЬ ↗</a>
+        </article>
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">▣</div>
+          <p class="card-tag">СООБЩЕСТВО</p>
+          <h3>Голоса сталкеров</h3>
+          <p>Делись находками, задавай вопросы и знакомься с другими исследователями.</p>
+          <a href="#community">ПРИСОЕДИНИТЬСЯ ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-symbol" aria-hidden="true">“</div>
+      <blockquote>Каждый сам выбирает свой путь.<br><em>Но Зона решает, кто вернётся.</em></blockquote>
+      <p>— ЗАПИСЬ ИЗ КПК</p>
+    </section>
+
+    <section class="section community-section" id="community">
+      <div class="section-heading">
+        <div><p class="eyebrow">НЕ ХОДИ В ОДИНОЧКУ</p><h2>Наше <em>сообщество</em></h2></div>
+        <span class="section-index">02 / JOIN</span>
+      </div>
+      <p class="section-intro">Объединяем сталкеров, которым интересны игры, модификации, новости и атмосфера Зоны.</p>
+
+      <div class="community-links">
+        <a class="community-card telegram" href="https://t.me/MY_STALKER_OFFICIAL"
+          target="_blank" rel="noopener noreferrer">
+          <span class="community-icon" aria-hidden="true">➤</span>
+          <span><small>НАШ TELEGRAM</small><strong>Перейти в канал</strong><i>Новости и общение</i></span>
+          <b aria-hidden="true">↗</b>
+        </a>
+
+        <a class="community-card twitch" href="https://www.twitch.tv/" id="twitchLink"
+          target="_blank" rel="noopener noreferrer">
+          <span class="community-icon" aria-hidden="true">◉</span>
+          <span><small>ПРЯМЫЕ ЭФИРЫ</small><strong>Twitch</strong><i>Трансляции из Зоны</i></span>
+          <b aria-hidden="true">↗</b>
+        </a>
+      </div>
+      <p class="hint" id="twitchHint">Чтобы открыть свой канал Twitch, добавь его адрес в настройку внизу этого файла.</p>
+    </section>
+
+    <section class="section transmission" id="streams">
+      <div class="section-heading">
+        <div><p class="eyebrow">ЭФИР ИЗ ЗОНЫ</p><h2>Трансляции <em>сталкера</em></h2></div>
+        <span class="section-index">03 / LIVE</span>
+      </div>
+      <div class="transmission-box">
+        <div class="signal">● СИГНАЛ ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</div>
+        <h3>Скоро в эфире</h3>
+        <p>Здесь появится расписание и ссылка на прямые трансляции. Пока загляни в Telegram, чтобы не пропустить новости.</p>
+        <a class="button primary" href="https://t.me/MY_STALKER_OFFICIAL"
+          target="_blank" rel="noopener noreferrer">СЛЕДИТЬ ЗА НОВОСТЯМИ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">☢</span>
+      <span>S.T.A.L.K.E.R.<b> ZONE</b></span>
+    </a>
+    <p>ФАНАТСКОЕ СООБЩЕСТВО. НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ САЙТОМ GSC GAME WORLD.</p>
+    <span>© 2026 S.T.A.L.K.E.R. ZONE</span>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+
+    function closeMenu() {
+      nav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Открыть меню');
+      menuToggle.textContent = '☰';
+      document.body.classList.remove('menu-open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    // ВСТАВЬ СЮДА СВОЮ ССЫЛКУ НА TWITCH.
+    // Пример: https://www.twitch.tv/твой_ник
+    const TWITCH_URL = '';
+
+    const twitchLink = document.getElementById('twitchLink');
+    const twitchHint = document.getElementById('twitchHint');
+
+    if (TWITCH_URL.trim()) {
+      twitchLink.href = TWITCH_URL.trim();
+      twitchHint.hidden = true;
+    } else {
+      twitchLink.href = 'https://www.twitch.tv/';
+      twitchHint.textContent = 'Ссылка на личный Twitch-канал пока не добавлена. Сейчас кнопка открывает главную страницу Twitch.';
+    }
+    </script>
+</body>
+</html>
